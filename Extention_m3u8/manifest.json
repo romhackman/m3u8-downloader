@@ -1,0 +1,28 @@
+
+{
+  "manifest_version": 2,
+  "name": "M3U8 Scanner Downloader",
+  "version": "1.0",
+  "description": "Détecte les flux .m3u8 et permet de les exporter.",
+  "permissions": [
+    "activeTab",
+    "tabs",
+    "storage",
+    "downloads",
+    "webRequest",
+    "<all_urls>"
+  ],
+  "background": {
+    "scripts": ["background.js"]
+  },
+  "browser_action": {
+    "default_popup": "popup.html",
+    "default_title": "M3U8 Scanner"
+  },
+  "content_scripts": [
+    {
+      "matches": ["<all_urls>"],
+      "js": ["content.js"]
+    }
+  ]
+}
